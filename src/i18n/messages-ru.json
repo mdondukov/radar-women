@@ -33,5 +33,11 @@
   "label.video.intro.kind": "Видео",
   "label.video.tutorial.kind": "Видео-инструкция",
   "label.video.hint": "Нажмите на карточку, чтобы посмотреть видео",
-  "label.close": "Закрыть"
+  "label.close": "Закрыть",
+  "label.place.title": "Для какой территории этот радар? (необязательно)",
+  "label.place.hint": "Район и айыл аймак попадут в скачанный результат. Можно не заполнять.",
+  "label.place.district": "Район",
+  "label.place.district.placeholder": "Например, Карасуйский район",
+  "label.place.aimak": "Айыл аймак",
+  "label.place.aimak.placeholder": "Например, Алашанский айыл аймак"
 }

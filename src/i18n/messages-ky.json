@@ -33,5 +33,11 @@
   "label.video.intro.kind": "Видео",
   "label.video.tutorial.kind": "Видео-нускама",
   "label.video.hint": "Видеону көрүү үчүн карточканы басыңыз",
-  "label.close": "Өчүрүү"
+  "label.close": "Өчүрүү",
+  "label.place.title": "Бул радар кайсы аймак үчүн? (милдеттүү эмес)",
+  "label.place.hint": "Район жана айыл аймагы сакталган натыйжага кошулат. Толтурбай койсоңуз да болот.",
+  "label.place.district": "Район",
+  "label.place.district.placeholder": "Мисалы, Кара-Суу району",
+  "label.place.aimak": "Айыл аймагы",
+  "label.place.aimak.placeholder": "Мисалы, Алашан айыл аймагы"
 }

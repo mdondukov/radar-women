@@ -6,12 +6,18 @@ export class RegionStore {
     private _selectRegion: IRegionSelect
     private _loading: boolean
     private _error: string | null
+    // Free text for the printed result only: never sent to radar-api, not kept
+    // across a reload (mdondukov/biom-tracker#10).
+    private _district: string
+    private _aimak: string
 
     constructor() {
         this._regions = []
         this._selectRegion = {regionId: -1, areaId: -1}
         this._loading = true
         this._error = null
+        this._district = ""
+        this._aimak = ""
 
         makeAutoObservable(this)
     }
@@ -22,6 +28,22 @@ export class RegionStore {
 
     public setSelectRegion = (select: IRegionSelect) => {
         this._selectRegion = select
+    }
+
+    public setDistrict = (district: string) => {
+        this._district = district
+    }
+
+    public setAimak = (aimak: string) => {
+        this._aimak = aimak
+    }
+
+    public get district() {
+        return this._district
+    }
+
+    public get aimak() {
+        return this._aimak
     }
 
     public setLoading = (loading: boolean) => {
