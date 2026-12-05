@@ -114,9 +114,17 @@ export const Radar: React.FC = observer(() => {
 
     return (
         <>
-            <h1 className="text-3xl sm:text-5xl text-lime-500 font-bold uppercase mb-6 sm:mb-12">
+            <h1 className="text-3xl sm:text-5xl text-lime-500 font-bold uppercase mb-4 sm:mb-6">
                 {stepStore.activeStep.name}
             </h1>
+
+            <p data-testid="radar-place" className="text-xl sm:text-3xl text-blue-800 font-bold mb-6 sm:mb-12">
+                {[
+                    regionStore.getRegion(regionStore.selectRegion.regionId).name,
+                    regionStore.district.trim(),
+                    regionStore.aimak.trim(),
+                ].filter(Boolean).join(", ")}
+            </p>
 
             <div className="sm:text-2xl font-medium text-gray-900 mb-6 lg:mb-12">
                 <p>{intl.formatMessage({id: "label.radar.congrats"})}</p>
@@ -300,6 +308,31 @@ export const Radar: React.FC = observer(() => {
                 )
             }
 
+            <div className="print:hidden bg-white rounded-xl p-6 sm:p-10 mt-6 lg:mt-12">
+                <h3 className="text-xl sm:text-2xl text-blue-800 font-bold mb-2">
+                    {intl.formatMessage({id: "label.place.title"})}
+                </h3>
+                <p className="text-sm sm:text-base text-gray-700 mb-4">
+                    {intl.formatMessage({id: "label.place.hint"})}
+                </p>
+                <div className="grid gap-4 sm:grid-cols-2">
+                    <PlaceInput
+                        id="place-district"
+                        label={intl.formatMessage({id: "label.place.district"})}
+                        placeholder={intl.formatMessage({id: "label.place.district.placeholder"})}
+                        value={regionStore.district}
+                        onChange={regionStore.setDistrict}
+                    />
+                    <PlaceInput
+                        id="place-aimak"
+                        label={intl.formatMessage({id: "label.place.aimak"})}
+                        placeholder={intl.formatMessage({id: "label.place.aimak.placeholder"})}
+                        value={regionStore.aimak}
+                        onChange={regionStore.setAimak}
+                    />
+                </div>
+            </div>
+
             <div className="print:hidden text-center mt-6 lg:mt-12">
                 <button
                     type="button"
@@ -312,6 +345,30 @@ export const Radar: React.FC = observer(() => {
         </>
     )
 })
+
+const PlaceInput: React.FC<{
+    id: string
+    label: string
+    placeholder: string
+    value: string
+    onChange: (value: string) => void
+}> = ({id, label, placeholder, value, onChange}) => (
+    <div>
+        <label htmlFor={id} className="block text-sm sm:text-base font-medium text-gray-900 mb-1">
+            {label}
+        </label>
+        <input
+            id={id}
+            type="text"
+            maxLength={100}
+            autoComplete="off"
+            value={value}
+            placeholder={placeholder}
+            onChange={e => onChange(e.target.value)}
+            className="w-full h-12 px-4 text-base text-gray-900 bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-lime-500 focus:ring-1 focus:ring-lime-500"
+        />
+    </div>
+)
 
 const getHeight = (windowWidth: number) => {
     if (windowWidth < 640) return 340
